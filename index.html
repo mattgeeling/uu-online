@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>360 Training Prototype</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand-lockup">
+          <div class="brand-mark" aria-hidden="true"></div>
+          <div>
+            <p class="eyebrow">United Utilities Style Training Demo</p>
+            <h1 id="module-title">Loading module...</h1>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button id="back-to-menu" class="button" type="button" hidden>Menu</button>
+          <button id="toggle-hotspots" class="button button-primary" type="button" hidden>
+            Hide Hotspots
+          </button>
+          <button id="restart-module" class="button" type="button" hidden>Restart</button>
+        </div>
+      </header>
+
+      <main class="layout">
+        <section id="menu-screen" class="menu-screen">
+          <div class="menu-grid">
+            <button class="scenario-tile scenario-tile-water-treatment" type="button" data-scenario-id="water-treatment-process">
+              <span class="scenario-tile-bg"></span>
+              <span class="scenario-tile-inner">
+                <span class="scenario-tile-kicker">01</span>
+                <span class="scenario-tile-title">Water treatment process</span>
+              </span>
+            </button>
+            <button class="scenario-tile scenario-tile-water-network" type="button" data-scenario-id="water-network">
+              <span class="scenario-tile-bg"></span>
+              <span class="scenario-tile-inner">
+                <span class="scenario-tile-kicker">02</span>
+                <span class="scenario-tile-title">Water network</span>
+              </span>
+            </button>
+            <button class="scenario-tile scenario-tile-wastewater-treatment" type="button" data-scenario-id="wastewater-treatment-process">
+              <span class="scenario-tile-bg"></span>
+              <span class="scenario-tile-inner">
+                <span class="scenario-tile-kicker">03</span>
+                <span class="scenario-tile-title">Wastewater treatment process</span>
+              </span>
+            </button>
+            <button class="scenario-tile scenario-tile-wastewater-network" type="button" data-scenario-id="wastewater-network">
+              <span class="scenario-tile-bg"></span>
+              <span class="scenario-tile-inner">
+                <span class="scenario-tile-kicker">04</span>
+                <span class="scenario-tile-title">Wastewater network</span>
+              </span>
+            </button>
+            <button class="scenario-tile scenario-tile-feature" type="button" data-scenario-id="bio-resources">
+              <span class="scenario-tile-bg"></span>
+              <span class="scenario-tile-inner">
+                <span class="scenario-tile-kicker">05</span>
+                <span class="scenario-tile-title">Bio resources</span>
+              </span>
+            </button>
+          </div>
+        </section>
+
+        <section id="viewer-screen" class="layout-shell" hidden>
+          <section class="viewer-panel">
+            <div class="viewer-chrome">
+              <div class="status-row">
+                <div id="lesson-status" class="status-pill">Loading panorama</div>
+                <div id="scene-readout" class="time-readout">Drag to look around</div>
+              </div>
+
+              <div id="viewer-stage" class="viewer-stage">
+                <div id="panorama-surface" class="panorama-surface" aria-hidden="true"></div>
+                <div id="hotspot-layer" class="hotspot-layer" aria-live="polite"></div>
+                <div id="empty-state" class="empty-state">
+                  <h2>Media needed</h2>
+                  <p>
+                    Add valid equirectangular panorama images to <code>/media/</code> or update
+                    <code>/content/module.json</code>.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <aside class="sidebar">
+            <section class="card progress-card">
+              <div class="card-heading">
+                <p class="eyebrow">Progress</p>
+                <p id="progress-text" class="muted">0 of 0 completed</p>
+              </div>
+              <div class="progress-meter">
+                <div id="progress-bar" class="progress-bar"></div>
+              </div>
+            </section>
+
+            <section class="card">
+              <div class="card-heading">
+                <p class="eyebrow">Learning Points</p>
+                <p class="muted">Select a point in the process.</p>
+              </div>
+              <div id="hotspot-list" class="hotspot-list"></div>
+            </section>
+
+            <section class="card detail-card">
+              <div class="card-heading">
+                <p class="eyebrow">Content</p>
+                <p id="content-kicker" class="muted">Choose a point in the scene.</p>
+              </div>
+              <div id="content-panel" class="content-panel">
+                <div class="placeholder-copy">
+                  <h2>Awaiting interaction</h2>
+                  <p>
+                    This panel will show the explanation, prompt, or quiz linked to the
+                    selected hotspot.
+                  </p>
+                </div>
+              </div>
+            </section>
+          </aside>
+        </section>
+      </main>
+    </div>
+    <div id="media-modal" class="media-modal" hidden>
+      <div id="media-backdrop" class="media-backdrop"></div>
+      <div class="media-dialog" role="dialog" aria-modal="true" aria-labelledby="media-title">
+        <div class="media-dialog-topbar">
+          <div>
+            <p class="eyebrow">Training Clip</p>
+            <h2 id="media-title">Hazard Walkthrough</h2>
+          </div>
+          <button id="close-media-modal" class="button" type="button">Close</button>
+        </div>
+        <video
+          id="media-video"
+          class="media-video"
+          controls
+          playsinline
+          preload="metadata"
+        ></video>
+        <p id="media-caption" class="media-caption"></p>
+      </div>
+    </div>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
