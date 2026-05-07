@@ -373,9 +373,12 @@ select {
 
 .hotspot {
   position: absolute;
-  min-width: 54px;
-  min-height: 54px;
-  padding: 0 14px;
+  width: 58px;
+  height: 58px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   transform: translate(-50%, -50%);
   border: 0;
   border-radius: 999px;
@@ -393,6 +396,21 @@ select {
   background: #fff;
 }
 
+.hotspot-icon {
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 1.3rem;
+  font-weight: 700;
+  line-height: 1;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24);
+}
+
 .hotspot::after {
   content: "";
   position: absolute;
@@ -407,9 +425,17 @@ select {
   color: #fff;
 }
 
+.hotspot.is-complete .hotspot-icon {
+  background: rgba(255, 255, 255, 0.2);
+}
+
 .hotspot.is-active {
   background: rgba(0, 169, 224, 0.96);
   color: #fff;
+}
+
+.hotspot.is-active .hotspot-icon {
+  background: rgba(255, 255, 255, 0.18);
 }
 
 @keyframes pulse {

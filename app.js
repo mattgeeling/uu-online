@@ -228,9 +228,25 @@ function updateHotspots() {
       button.type = "button";
       button.className = "hotspot";
       button.dataset.hotspotId = hotspot.id;
-      button.textContent = hotspot.shortLabel ?? hotspot.label;
+      button.innerHTML = `
+        <span class="hotspot-icon" aria-hidden="true">+</span>
+        <span class="visually-hidden hotspot-label"></span>
+      `;
       button.addEventListener("click", () => activateHotspot(hotspot.id));
       els.hotspotLayer.appendChild(button);
+    }
+
+    button.title = hotspot.label;
+    button.setAttribute("aria-label", hotspot.label);
+    const label = button.querySelector(".hotspot-label");
+    if (label) {
+      label.textContent = hotspot.label;
+    }
+    const icon = button.querySelector(".hotspot-icon");
+    const hasVideo = hotspot.content?.media?.type === "video" && hotspot.content?.media?.src;
+    button.classList.toggle("hotspot-video", Boolean(hasVideo));
+    if (icon) {
+      icon.textContent = hasVideo ? "▶" : "+";
     }
 
     const projected = projectYawPitch(hotspot.yaw, hotspot.pitch);

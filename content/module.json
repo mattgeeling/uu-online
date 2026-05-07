@@ -29,9 +29,9 @@
             ],
             "media": {
               "type": "video",
-              "src": "./media/city.mp4",
-              "title": "Hazard Demonstration Clip",
-              "caption": "Placeholder sample clip. Replace this with a short training video for the treatment process scenario.",
+              "src": "./media/water-treatment.mp4",
+              "title": "Water Treatment Process Clip",
+              "caption": "Training clip for the water treatment process scenario.",
               "autoOpen": true
             }
           }
@@ -109,7 +109,14 @@
             "body": [
               "Describe what the operator should inspect first.",
               "Explain access, weather, or terrain constraints."
-            ]
+            ],
+            "media": {
+              "type": "video",
+              "src": "./media/water-network.mp4",
+              "title": "Water Network Clip",
+              "caption": "Training clip for the water network scenario.",
+              "autoOpen": true
+            }
           }
         },
         {
@@ -184,7 +191,14 @@
             "body": [
               "Explain why access is restricted.",
               "Describe the controls that must be in place first."
-            ]
+            ],
+            "media": {
+              "type": "video",
+              "src": "./media/wastewater-treatment.mp4",
+              "title": "Wastewater Treatment Process Clip",
+              "caption": "Training clip for the wastewater treatment process scenario.",
+              "autoOpen": true
+            }
           }
         },
         {
@@ -259,7 +273,14 @@
             "body": [
               "Explain how to secure the area before work starts.",
               "Call out public protection and signage requirements."
-            ]
+            ],
+            "media": {
+              "type": "video",
+              "src": "./media/wastewater-network.mp4",
+              "title": "Wastewater Network Clip",
+              "caption": "Training clip for the wastewater network scenario.",
+              "autoOpen": true
+            }
           }
         },
         {
