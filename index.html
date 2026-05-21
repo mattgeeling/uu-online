@@ -7,10 +7,39 @@
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
+    <div
+      id="intro-screen"
+      class="intro-screen"
+      role="button"
+      tabindex="0"
+      aria-label="Start experience"
+      onclick="this.classList.add('is-dismissed'); this.setAttribute('aria-hidden', 'true'); var v=document.getElementById('menu-attractor'); if(v){v.pause(); v.currentTime=0;}"
+    >
+      <video
+        id="menu-attractor"
+        class="menu-attractor"
+        src="./videos/attractor.mp4"
+        autoplay
+        muted
+        loop
+        playsinline
+      ></video>
+      <div class="intro-overlay">
+        <div class="intro-brand-panel" aria-hidden="true">
+          <img class="intro-brand-gif" src="./assets/gifs/360_Logo.gif" alt="" />
+          <p class="intro-brand-copy">Interactive 360 training experience</p>
+        </div>
+        <div id="start-experience" class="start-button" aria-hidden="true">Touch to start</div>
+      </div>
+    </div>
     <div class="app-shell">
       <header class="topbar">
         <div class="brand-lockup">
-          <div class="brand-mark" aria-hidden="true"></div>
+          <img
+            class="brand-logo"
+            src="./assets/UU-logo.png"
+            alt="United Utilities"
+          />
           <div>
             <p class="eyebrow">United Utilities Style Training Demo</p>
             <h1 id="module-title">Loading module...</h1>
@@ -27,7 +56,14 @@
 
       <main class="layout">
         <section id="menu-screen" class="menu-screen">
-          <div class="menu-grid">
+          <div class="menu-guidance" aria-hidden="true">
+            <img class="menu-guidance-gif" src="./assets/gifs/Scenario.gif" alt="" />
+            <div class="menu-guidance-copy">
+              <p class="eyebrow">Start Here</p>
+              <p>Select a scenario to begin the training journey.</p>
+            </div>
+          </div>
+          <div id="menu-grid" class="menu-grid">
             <button class="scenario-tile scenario-tile-water-treatment" type="button" data-scenario-id="water-treatment-process">
               <span class="scenario-tile-bg"></span>
               <span class="scenario-tile-inner">
@@ -146,6 +182,7 @@
         <p id="media-caption" class="media-caption"></p>
       </div>
     </div>
+    <script id="module-data" type="application/json">{"menuTitle":"Select a scenario","scenarios":[{"id":"water-treatment-process","menuTitle":"Water treatment process","title":"Water Treatment Process","menuImage":"./media/empty-warehouse-01.jpg","media":{"type":"image360","src":"./media/empty-warehouse-01.jpg"},"hotspots":[{"id":"hazard-zone","label":"Chemical dosing hazard","shortLabel":"Hazard","category":"Observation","yaw":-2.55,"pitch":-0.02,"content":{"type":"panel","title":"Review the dosing area risk","summary":"Use this point to explain the risk controls around chemical handling and operator access.","body":["Call out the immediate hazard and the required exclusion zone.","Explain PPE and isolation requirements before intervention.","Use the popup clip to show the expected response."],"media":{"type":"video","src":"./media/water-treatment.mp4","title":"Water Treatment Process Clip","caption":"Training clip for the water treatment process scenario.","autoOpen":true}}},{"id":"control-route","label":"Operator route","shortLabel":"Route","category":"Procedure","yaw":-0.25,"pitch":0.02,"content":{"type":"panel","title":"Identify the correct operator route","summary":"Guide the learner through safe movement around the treatment area.","body":["Explain the preferred approach and restricted zones.","Use this to reinforce process discipline before intervention."]}},{"id":"knowledge-check","label":"Knowledge check","shortLabel":"Quiz","category":"Assessment","yaw":1.85,"pitch":0.16,"content":{"type":"quiz","title":"What should happen first?","prompt":"Before entering this area, what is the correct first action?","options":[{"label":"Enter and assess the area informally.","correct":false,"feedback":"Not correct. The process should be controlled before entry."},{"label":"Follow the defined safe system of work and required checks.","correct":true,"feedback":"Correct. The learner should follow the defined process."},{"label":"Wait for someone else to decide.","correct":false,"feedback":"Not correct. The scenario expects a clear procedural response."}]}}]},{"id":"water-network","menuTitle":"Water network","title":"Water Network","menuImage":"./media/lakes.jpg","media":{"type":"image360","src":"./media/lakes.jpg"},"hotspots":[{"id":"asset-inspection","label":"Catchment inspection point","shortLabel":"Inspect","category":"Observation","yaw":-1.8,"pitch":-0.08,"content":{"type":"panel","title":"Inspect the remote asset zone","summary":"Use this scene to teach inspection logic around exposed network or catchment assets.","body":["Describe what the operator should inspect first.","Explain access, weather, or terrain constraints."],"media":{"type":"video","src":"./media/water-network.mp4","title":"Water Network Clip","caption":"Training clip for the water network scenario.","autoOpen":true}}},{"id":"route-choice","label":"Access route","shortLabel":"Access","category":"Procedure","yaw":0.35,"pitch":0.01,"content":{"type":"panel","title":"Choose the correct access route","summary":"Guide the learner to the safest movement path for approaching the network asset.","body":["Use this point to explain route choice and exclusion areas."]}},{"id":"network-quiz","label":"Knowledge check","shortLabel":"Quiz","category":"Assessment","yaw":2.1,"pitch":0.1,"content":{"type":"quiz","title":"Which action is correct?","prompt":"What should the learner do before approaching the highlighted area?","options":[{"label":"Approach directly and assess at close range.","correct":false,"feedback":"Not correct. The approach should be controlled."},{"label":"Follow the inspection route and site controls first.","correct":true,"feedback":"Correct. The defined route and controls should come first."},{"label":"Ignore it if the asset looks undamaged.","correct":false,"feedback":"Not correct. Visual assumptions are not enough."}]}}]},{"id":"wastewater-treatment-process","menuTitle":"Wastewater treatment process","title":"Wastewater Treatment Process","menuImage":"./media/old-depot.jpg","media":{"type":"image360","src":"./media/old-depot.jpg"},"hotspots":[{"id":"confined-space","label":"Confined space risk","shortLabel":"Risk","category":"Observation","yaw":-2.35,"pitch":-0.03,"content":{"type":"panel","title":"Review the confined space risk","summary":"Use this scenario to reinforce permit and atmospheric testing controls.","body":["Explain why access is restricted.","Describe the controls that must be in place first."],"media":{"type":"video","src":"./media/wastewater-treatment.mp4","title":"Wastewater Treatment Process Clip","caption":"Training clip for the wastewater treatment process scenario.","autoOpen":true}}},{"id":"process-path","label":"Safe process path","shortLabel":"Path","category":"Procedure","yaw":-0.1,"pitch":0.02,"content":{"type":"panel","title":"Identify the correct process path","summary":"Guide the learner through the approved movement and intervention sequence.","body":["Tie the learner to the approved sequence rather than improvisation."]}},{"id":"wastewater-quiz","label":"Knowledge check","shortLabel":"Quiz","category":"Assessment","yaw":1.95,"pitch":0.12,"content":{"type":"quiz","title":"What is the correct first control?","prompt":"Before proceeding, which control is required first?","options":[{"label":"Proceed if visibility is clear.","correct":false,"feedback":"Not correct. Visibility is not the control."},{"label":"Follow the permit and safety control process.","correct":true,"feedback":"Correct. The process control comes first."},{"label":"Wait for the end of the shift.","correct":false,"feedback":"Not correct. Timing is not the primary control."}]}}]},{"id":"wastewater-network","menuTitle":"Wastewater network","title":"Wastewater Network","menuImage":"./media/sechelt.jpg","media":{"type":"image360","src":"./media/sechelt.jpg"},"hotspots":[{"id":"public-interface","label":"Public interface point","shortLabel":"Public","category":"Observation","yaw":-2.05,"pitch":0.02,"content":{"type":"panel","title":"Assess the public interface risk","summary":"Use this scene to explore how network work affects public areas and temporary controls.","body":["Explain how to secure the area before work starts.","Call out public protection and signage requirements."],"media":{"type":"video","src":"./media/wastewater-network.mp4","title":"Wastewater Network Clip","caption":"Training clip for the wastewater network scenario.","autoOpen":true}}},{"id":"network-access","label":"Network access route","shortLabel":"Access","category":"Procedure","yaw":0.22,"pitch":-0.03,"content":{"type":"panel","title":"Plan the access route","summary":"Guide the learner to the best access and set-up sequence for network activity.","body":["Use this point for barriers, route planning, and crew positioning."]}},{"id":"public-quiz","label":"Knowledge check","shortLabel":"Quiz","category":"Assessment","yaw":1.88,"pitch":0.11,"content":{"type":"quiz","title":"What should happen first?","prompt":"What is the correct first response before starting work in this area?","options":[{"label":"Start the job and add barriers later if needed.","correct":false,"feedback":"Not correct. Public protection comes first."},{"label":"Secure the area and apply the defined control measures first.","correct":true,"feedback":"Correct. The area should be controlled before work begins."},{"label":"Proceed only if there are no members of the public visible.","correct":false,"feedback":"Not correct. Controls are needed regardless."}]}}]},{"id":"bio-resources","menuTitle":"Bio resources","title":"Bio Resources","menuImage":"./media/arboretum.jpg","media":{"type":"image360","src":"./media/arboretum.jpg"},"hotspots":[{"id":"feedstock-review","label":"Feedstock review point","shortLabel":"Review","category":"Observation","yaw":-2.2,"pitch":0.03,"content":{"type":"panel","title":"Review the bio resources intake","summary":"Use this scenario to explain how feedstock quality, contamination, and access control affect safe operation.","body":["Identify the first visual checks required on arrival.","Explain contamination and segregation controls before processing."]}},{"id":"process-sequence","label":"Process sequence","shortLabel":"Process","category":"Procedure","yaw":0.15,"pitch":-0.01,"content":{"type":"panel","title":"Follow the correct process sequence","summary":"Guide the learner through the expected order of checks, controls, and handling steps.","body":["Use this point to reinforce process order and authorised intervention only."]}},{"id":"bio-quiz","label":"Knowledge check","shortLabel":"Quiz","category":"Assessment","yaw":2,"pitch":0.14,"content":{"type":"quiz","title":"What should happen first?","prompt":"Before processing begins, what is the correct first action?","options":[{"label":"Start handling material immediately if capacity is available.","correct":false,"feedback":"Not correct. Initial checks and controls come first."},{"label":"Carry out the defined intake and safety checks before processing.","correct":true,"feedback":"Correct. The process should begin with the defined checks."},{"label":"Wait until another team confirms the plan informally.","correct":false,"feedback":"Not correct. The workflow should follow the formal process."}]}}]}]}</script>
     <script type="module" src="./app.js"></script>
   </body>
 </html>

@@ -1,6 +1,7 @@
 const state = {
   app: null,
   scenario: null,
+  menuStarted: false,
   hotspots: [],
   activeHotspotId: null,
   completed: new Set(),
@@ -25,6 +26,9 @@ const els = {
   toggleHotspots: document.querySelector("#toggle-hotspots"),
   restartButton: document.querySelector("#restart-module"),
   menuScreen: document.querySelector("#menu-screen"),
+  introScreen: document.querySelector("#intro-screen"),
+  startExperience: document.querySelector("#start-experience"),
+  menuAttractor: document.querySelector("#menu-attractor"),
   viewerScreen: document.querySelector("#viewer-screen"),
   viewerStage: document.querySelector("#viewer-stage"),
   panoramaSurface: document.querySelector("#panorama-surface"),
@@ -47,16 +51,18 @@ const els = {
 const MODULE_URL = "./content/module.json";
 const HORIZONTAL_FOV = Math.PI / 2.35;
 const MAX_PITCH = Math.PI / 3.8;
+const SCENARIO_GIFS = {
+  "water-treatment-process": "./assets/gifs/Water.gif",
+  "water-network": "./assets/gifs/Water_Network.gif",
+  "wastewater-treatment-process": "./assets/gifs/Wastewater.gif",
+  "wastewater-network": "./assets/gifs/Wastewater_Network.gif",
+  "bio-resources": "./assets/gifs/Maintenance.gif",
+};
 
 async function init() {
   bindEvents();
   try {
-    const response = await fetch(MODULE_URL);
-    if (!response.ok) {
-      throw new Error(`Failed to load module: ${response.status}`);
-    }
-
-    state.app = await response.json();
+    state.app = await loadModuleData();
     renderMenu();
     showMenu();
   } catch (error) {
@@ -71,15 +77,37 @@ async function init() {
   }
 }
 
+async function loadModuleData() {
+  const embeddedModule = document.querySelector("#module-data");
+  if (embeddedModule?.textContent?.trim()) {
+    return JSON.parse(embeddedModule.textContent);
+  }
+
+  const response = await fetch(MODULE_URL);
+  if (!response.ok) {
+    throw new Error(`Failed to load module: ${response.status}`);
+  }
+
+  return response.json();
+}
+
 function bindEvents() {
   els.backToMenu.addEventListener("click", showMenu);
   els.toggleHotspots.addEventListener("click", toggleHotspots);
   els.restartButton.addEventListener("click", restartScenario);
+  els.introScreen.addEventListener("click", startExperience);
+  els.introScreen.addEventListener("keydown", (event) => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      startExperience();
+    }
+  });
   els.viewerStage.addEventListener("pointerdown", onPointerDown);
   els.mediaBackdrop.addEventListener("click", closeMediaModal);
   els.closeMediaModal.addEventListener("click", closeMediaModal);
   els.scenarioTiles.forEach((tile) => {
     tile.addEventListener("click", () => loadScenario(tile.dataset.scenarioId));
+    tile.addEventListener("pointerup", () => loadScenario(tile.dataset.scenarioId));
   });
   window.addEventListener("pointermove", onPointerMove);
   window.addEventListener("pointerup", onPointerUp);
@@ -105,6 +133,21 @@ function renderMenu() {
       titleEl.textContent = scenario.menuTitle ?? scenario.title;
     }
     tile.style.setProperty("--scenario-image", `url("${scenario.menuImage ?? scenario.media?.src ?? ""}")`);
+
+    const gifSrc = SCENARIO_GIFS[scenario.id];
+    let gif = tile.querySelector(".scenario-tile-gif");
+    if (gifSrc) {
+      if (!gif) {
+        gif = document.createElement("img");
+        gif.className = "scenario-tile-gif";
+        gif.alt = "";
+        gif.setAttribute("aria-hidden", "true");
+        tile.appendChild(gif);
+      }
+      gif.src = gifSrc;
+    } else if (gif) {
+      gif.remove();
+    }
   });
 }
 
@@ -123,6 +166,9 @@ function showMenu() {
   els.toggleHotspots.hidden = true;
   els.restartButton.hidden = true;
   els.moduleTitle.textContent = state.app?.menuTitle ?? "Interactive Training Menu";
+  if (!state.menuStarted) {
+    syncAttractorPlayback(true);
+  }
 }
 
 async function loadScenario(scenarioId) {
@@ -140,6 +186,7 @@ async function loadScenario(scenarioId) {
   els.backToMenu.hidden = false;
   els.toggleHotspots.hidden = false;
   els.restartButton.hidden = false;
+  syncAttractorPlayback(false);
 
   try {
     await loadPanorama();
@@ -150,6 +197,38 @@ async function loadScenario(scenarioId) {
   } catch (error) {
     console.error(error);
   }
+}
+
+function syncAttractorPlayback(shouldPlay) {
+  if (!els.menuAttractor) {
+    return;
+  }
+
+  if (shouldPlay) {
+    const playPromise = els.menuAttractor.play();
+    if (playPromise && typeof playPromise.catch === "function") {
+      playPromise.catch(() => {});
+    }
+    return;
+  }
+
+  els.menuAttractor.pause();
+  els.menuAttractor.currentTime = 0;
+}
+
+function startExperience() {
+  if (state.menuStarted) {
+    return;
+  }
+  state.menuStarted = true;
+  if (els.introScreen) {
+    els.introScreen.classList.add("is-dismissed");
+    els.introScreen.setAttribute("aria-hidden", "true");
+    window.setTimeout(() => {
+      els.introScreen.remove();
+    }, 240);
+  }
+  syncAttractorPlayback(false);
 }
 
 function resetScenarioState() {
@@ -414,6 +493,7 @@ function renderContentPanel() {
     els.contentKicker.textContent = "Choose a point in the scene.";
     els.contentPanel.innerHTML = `
       <div class="placeholder-copy">
+        <img class="content-gif" src="./assets/gifs/Look_Around.gif" alt="" aria-hidden="true" />
         <h2>Awaiting interaction</h2>
         <p>Select a hotspot in the scene or from the list to open the linked training content.</p>
       </div>
@@ -432,9 +512,11 @@ function renderContentPanel() {
   const body = Array.isArray(content.body) ? content.body : [];
   const bulletList = body.map((item) => `<li>${item}</li>`).join("");
   const hasMedia = content.media?.type === "video" && content.media?.src;
+  const gifSrc = getHotspotGif(hotspot);
 
   els.contentPanel.innerHTML = `
     <div class="content-meta">${hotspot.label}</div>
+    ${gifSrc ? `<img class="content-gif" src="${gifSrc}" alt="" aria-hidden="true" />` : ""}
     <h2>${content.title ?? hotspot.label}</h2>
     <p>${content.summary ?? ""}</p>
     ${bulletList ? `<ul>${bulletList}</ul>` : ""}
@@ -476,6 +558,7 @@ function renderQuizPanel(hotspot) {
 
   els.contentPanel.innerHTML = `
     <div class="content-meta">${hotspot.label}</div>
+    <img class="content-gif" src="./assets/gifs/Quiz.gif" alt="" aria-hidden="true" />
     <h2>${content.title ?? hotspot.label}</h2>
     <p>${content.prompt ?? ""}</p>
     <div class="quiz-options">${options}</div>
@@ -495,6 +578,22 @@ function renderQuizPanel(hotspot) {
       updateHotspots();
     });
   });
+}
+
+function getHotspotGif(hotspot) {
+  if (hotspot.id === "hazard-zone") {
+    return "./assets/gifs/Hazard.gif";
+  }
+
+  if (hotspot.category === "Observation") {
+    return "./assets/gifs/Investigate.gif";
+  }
+
+  if (hotspot.category === "Procedure") {
+    return "./assets/gifs/Action.gif";
+  }
+
+  return "";
 }
 
 function updateProgress() {
